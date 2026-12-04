@@ -1,15 +1,84 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# ---------------------------------------------------------------
+# Dayzee .gitignore
+# Root file covers every module (paths without a leading slash
+# match at any depth). Keep module-level .gitignore files out.
+# ---------------------------------------------------------------
+
+# --- Gradle / Kotlin build output -------------------------------
+.gradle/
+build/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- Local machine configuration --------------------------------
 local.properties
+
+# --- Secrets & signing (NEVER commit) ---------------------------
+# API keys live in secrets.properties (ignored); a committed
+# secrets.defaults.properties holds safe placeholder values.
+secrets.properties
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+*-credentials.json
+credentials.json
+
+# --- Android Studio / IntelliJ ----------------------------------
+# Ignore all IDE state; share only code style and inspections.
+*.iml
+*.ipr
+*.iws
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+.navigation/
+captures/
+
+# --- Native / NDK -----------------------------------------------
+.externalNativeBuild/
+.cxx/
+obj/
+
+# --- Generated artifacts ----------------------------------------
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+*.hprof
+*.log
+
+# --- Local AI models (downloaded at runtime, never in git) ------
+*.litertlm
+*.gguf
+*.task
+*.bin
+
+# --- Test & tooling reports -------------------------------------
+**/src/test/snapshots/**/*_compare.png
+**/src/test/snapshots/**/*_actual.png
+/roborazzi-outputs/
+lint-report*.html
+lint-results*.xml
+
+# --- OS / editor files ------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.vscode/
+.fleet/
+
+# --- Claude Code local settings ---------------------------------
+.claude/settings.local.json
